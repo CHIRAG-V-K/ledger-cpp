@@ -16,6 +16,9 @@ class Account {
   void credit(long cents);
   void debit(long cents);
 
+  // Add a month's interest, given the annual rate in basis points (1% = 100).
+  void apply_monthly_interest(int annual_basis_points);
+
  private:
   std::string name_;
   long balance_cents_;
