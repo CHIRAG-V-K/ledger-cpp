@@ -24,6 +24,14 @@ void Account::debit(long cents) {
   balance_cents_ -= cents;
 }
 
+void Account::apply_monthly_interest(int annual_basis_points) {
+  if (annual_basis_points < 0) {
+    throw std::invalid_argument("interest rate cannot be negative");
+  }
+  // One twelfth of the annual rate, on the current balance, in whole cents.
+  balance_cents_ += balance_cents_ * annual_basis_points / 1000 / 12;
+}
+
 }  // namespace ledger
 
 namespace ledger {
